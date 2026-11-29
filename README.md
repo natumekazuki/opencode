@@ -9,7 +9,7 @@
 | 作業中の判断・必須参照 | [共通入口](AGENTS.md)、[用途別guide](docs/guides/)、[委譲と作業領域](docs/architecture/subagent-workspace.md) |
 | 専門手順・実行資産 | [配布するSkill](skills/)、[native role](agents/) |
 | 親・子の設定 | [共有config例](opencode.example.jsonc) |
-| 導入・診断、記入例 | [用途別runbook](docs/runbooks/)、[ADR・review記録の記入例](templates/)（任意） |
+| 導入・診断、記入例 | [用途別runbook](docs/runbooks/)、[ADR・レビュー記録・PR本文の記入例](templates/)（任意） |
 | 過去の判断と公開版 | [ADR](docs/adr/)、[版別リリースノート](docs/releases/README.md)（変更に伴う影響） |
 
 ## このrepositoryの管理先とリリース境界
@@ -40,7 +40,7 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 共通文書の読取先は実行ユーザーのhome直下の `~/.config/opencode/`。直接checkoutするか、別checkoutから次の配布物を同じ相対配置にコピー・linkする。配布元を編集しても、別の端末配置は更新されない。
 
-- `AGENTS.md`、`docs/guides/` 全体、`docs/architecture/subagent-workspace.md`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `XDG_CONFIG_HOME` の同名文書で埋めない。
+- `AGENTS.md`、`docs/guides/` 全体、`docs/architecture/subagent-workspace.md`、`templates/`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `XDG_CONFIG_HOME` の同名文書で埋めない。
 
 - WithMateのGlossary／SessionのHTTP接続とmanaged `withmate-glossary` SkillはWithMateが供給する。通常の導入で手動登録・forkや短命tokenの永続化はしない。Glossaryの手動STDIOはrunbookの開発・診断用途に限る。通常子の選定・配送は[協同guide](docs/guides/withmate-collaboration.md)、Worktreeの配置先決定と実体の確認は[作業領域guide](docs/architecture/subagent-workspace.md#git-worktreeの配置)に従う。端末固有の方針ファイルは配布・自動移行しない。
 
@@ -72,7 +72,9 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 この配布元のcheckoutで、Python 3.12を使う。有効にする前に `git config --show-origin --get core.hooksPath` で既存の設定を確認し、別のhookがある場合は上書きせず併用方法を決める。このrepositoryの既存設定と競合しなければ `git config --local core.hooksPath .githooks` で有効化できる。同じGit repositoryのworktreeにも影響する。設定を変えずに一度だけ使う場合は `git -c core.hooksPath=.githooks commit`、事前に同じ検査を手動で行う場合は `python -B -X utf8 scripts/check-repo.py --staged` を使う。
 
-staged差分の空白・競合マーカーと、このrepositoryの検査スクリプトで追加・変更したPython宣言のdocstringを検査する。外部由来の `natural-japanese` はdocstring検査に含めず、関連する変更ではPythonの構文と同梱fixtureによる実行例を確認する。設定例を変更した場合は、そのJSON構文を確認する。本文コメントの意味はreviewで確認する。CIは変更差分を検査し、Windows・Ubuntuで維持対象の検査を実行する。Git hookはOpenCodeの実行時設定とは別で、チェックアウトしただけでは有効にならない。
+コードとテストのコメントは[コードコメント規約](docs/guides/code-comments.md)に従い、まずコメントなしでも読めるコードにして、必要な理由や制約だけを書く。テストの追加・変更・削除は[テスト変更と保持の判断](docs/guides/test-changes.md)に従う。
+
+既存のhookはステージした差分の空白・競合マーカーと、このリポジトリの検査スクリプトで追加・変更したPython宣言のdocstringを検査する。このdocstring検査は配布元固有のものであり、利用先に導入する共通ルールではない。外部由来の `natural-japanese` はdocstring検査に含めず、関連する変更ではPythonの構文と同梱fixtureによる実行例を確認する。設定例を変更した場合は、そのJSON構文を確認する。本文コメントの意味はレビューで確認する。CIは変更差分を検査し、Windows・Ubuntuで維持対象の検査を実行する。Git hookはOpenCodeの実行時設定とは別で、チェックアウトしただけでは有効にならない。
 
 ## 配布時の確認
 
