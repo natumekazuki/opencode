@@ -16,11 +16,6 @@
 !/.githooks/
 
 # 利用者の設定と混在し得る領域は、配布するファイル名だけ許可する
-!/agents/
-/agents/*
-!/agents/judgment.md
-!/agents/light.md
-!/agents/read-only.md
 !/scripts/
 /scripts/*
 !/scripts/check-repo.py

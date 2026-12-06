@@ -174,12 +174,20 @@ def natural_japanese_checks(root, env):
 
 
 def provider_checks(root, _env):
-    """Validate the distributed OpenCode example, which is written as strict JSON."""
+    """Validate the distributed OpenCode example and its native subagent denial."""
     # Do not invoke the OpenCode runtime or load the user's actual configuration.
     config = json.loads((root / "opencode.example.jsonc").read_bytes())
     if not isinstance(config, dict):
         # The provider expects configuration properties, not a JSON scalar or array.
         raise ValueError("OpenCode configuration example must be a JSON object")
+    policies = config.get("policies", ())
+    if not any(
+        entry.get("action") == "tool.use"
+        and entry.get("resource") == "subagent:*"
+        and entry.get("effect") == "deny"
+        for entry in policies
+    ):
+        raise ValueError("opencode.example.jsonc must deny subagent:* in policies")
 
 
 def asset_checks(root, env=None, *, natural=True, provider=True):
