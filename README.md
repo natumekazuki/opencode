@@ -6,7 +6,7 @@
 
 | 探したいもの | 場所 |
 | --- | --- |
-| 作業中の判断・必須参照 | [共通入口](AGENTS.md)、[用途別guide](docs/guides/)、[委譲と作業領域](docs/architecture/subagent-workspace.md) |
+| 作業中の判断・必須参照 | [共通入口](AGENTS.md)、[用途別guide](docs/guides/) |
 | 専門手順・実行資産 | [配布するSkill](skills/)、[native role](agents/) |
 | 親・子の設定 | [共有config例](opencode.example.jsonc) |
 | 導入・診断、記入例 | [用途別runbook](docs/runbooks/)、[ADR・レビュー記録・PR本文の記入例](templates/)（任意） |
@@ -22,7 +22,7 @@
 - 維持するのは各タグのリリースノートで明示した利用者向け契約であり、実装全体ではない。
 - 破壊的な契約変更はmajor、互換な変更はminorまたはpatchを上げて新しいタグへ記録する。リリースごとに [一覧](docs/releases/README.md) と `docs/releases/vMAJOR.MINOR.PATCH.md` を更新し、変更内容とその互換性・移行・利用・安全上の影響を記録する。
 
-統合先は `master`。WithMateで作業を統合する場合は[merge先別のPR経路と承認条件](docs/guides/development.md#withmateでのmerge)に従う。GitHub Releaseと版別ノートは同じタグで公開する。公開版の変更は[版別ノート](docs/releases/README.md)を参照する。配布するSkillの名称・導入と配置の入口は維持対象である。MCPのschema・認可はruntimeが定める。
+統合先は `master`。WithMateで作業を統合する場合は[WithMateでのマージ](docs/guides/withmate.md#withmateでのマージとglossary)に従う。GitHub Releaseと版別ノートは同じタグで公開する。公開版の変更は[版別ノート](docs/releases/README.md)を参照する。配布するSkillの名称・導入と配置の入口は維持対象である。MCPのschema・認可はruntimeが定める。
 
 ### この設定ホームでGit管理するもの
 
@@ -40,9 +40,9 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 共通文書の読取先は実行ユーザーのhome直下の `~/.config/opencode/`。直接checkoutするか、別checkoutから次の配布物を同じ相対配置にコピー・linkする。配布元を編集しても、別の端末配置は更新されない。
 
-- `AGENTS.md`、`docs/guides/` 全体、`docs/architecture/subagent-workspace.md`、`templates/`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `XDG_CONFIG_HOME` の同名文書で埋めない。
+- `AGENTS.md`、`docs/guides/` 全体、`templates/`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `XDG_CONFIG_HOME` の同名文書で埋めない。
 
-- WithMateのGlossary／SessionのHTTP接続とmanaged `withmate-glossary` SkillはWithMateが供給する。通常の導入で手動登録・forkや短命tokenの永続化はしない。Glossaryの手動STDIOはrunbookの開発・診断用途に限る。通常子の選定・配送は[協同guide](docs/guides/withmate-collaboration.md)、Worktreeの配置先決定と実体の確認は[作業領域guide](docs/architecture/subagent-workspace.md#git-worktreeの配置)に従う。端末固有の方針ファイルは配布・自動移行しない。
+- WithMateのGlossary／SessionのHTTP接続とmanaged `withmate-glossary` SkillはWithMateが供給する。通常の導入で手動登録・forkや短命tokenの永続化はしない。Glossaryの手動STDIOはrunbookの開発・診断用途に限る。WithMateの運用原則（統括と委譲・Worktree・マージ・Glossary・Character）は[WithMate運用ガイド](docs/guides/withmate.md)に従う。端末固有の方針ファイルは配布・自動移行しない。
 
 ### 配置と導入
 
@@ -56,7 +56,7 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 設定例の既定は `build`。親・build・plan・generalに `opencode-go/glm-5.3`、explore・lightに `opencode-go/glm-5.3-flash`、judgment・read-onlyに `opencode-go/kimi-k3.1-pro` を指定する。これは手動切替や別の契約経路を制限するallowlistではない。既存Sessionのmodel選択や課金設定は更新しない。
 
-設定例はshellと外部directoryを原則askとし、共通設定directoryへのアクセスはallow、編集はaskとする。planは計画file以外の編集・shellをdenyする。OpenCode nativeの `subagent` はpolicyで拒否し、WithMateの通常子は[別経路](docs/architecture/subagent-workspace.md#nativeサブエージェント)で扱う。agentの存在はその呼出しの許可ではない。
+設定例はshellと外部directoryを原則askとし、共通設定directoryへのアクセスはallow、編集はaskとする。planは計画file以外の編集・shellをdenyする。OpenCode nativeの `subagent` はpolicyで拒否し、WithMateの通常子は[WithMate運用ガイド](docs/guides/withmate.md)に従って扱う。agentの存在はその呼出しの許可ではない。
 
 実効値はglobal・project・hostの設定で決まる。permissionはOS sandboxではなく、許可したshellはhostユーザーとして動く。toolが使えても、操作の承認・依頼の範囲・上位policyは変わらない。[V2の設定](https://opencode.ai/docs/config/)・[権限](https://opencode.ai/docs/permissions/)
 
@@ -80,6 +80,6 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 変更が影響する契約を確認する。配布元の文書を確認しただけなら、端末での適用や実動作まで確認したとは扱わない。出力比較が依頼された場合は、[比較手順](docs/runbooks/compare-subagent-roles.md#役割指示を比較する時)を参照する。
 
-モデル実行やsecretを公開CIへ追加しない。確認した対象・条件・結果と判断に響く未確認は既存の[review記録](docs/guides/development.md#sessionfolderのreview記録と対応管理)等に残し、文書の一致を実動作の証拠にしない。
+モデル実行やsecretを公開CIへ追加しない。確認した対象・条件・結果と判断に響く未確認は既存の[review記録](docs/guides/development.md#レビューと修正)等に残し、文書の一致を実動作の証拠にしない。
 
 配置は `opencode debug paths`、設定元・agentは `opencode debug config`／`debug agents`、Skillは `opencode api skill.list` で確認できる。出力には実設定やSkill本文も含まれるので、ログには対象のpath・ID・必要な判定だけを出す。Global instructionとSkillは別の読込経路であり、ファイルの存在、実際の読込、生成応答、WithMateでの実配送を区別する。協同経路を変更した時は、実際の送信元・宛先と保存・再開を対応させる。
