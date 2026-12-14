@@ -12,8 +12,11 @@
 
 ## 管理先とリリース境界
 
+他のプロジェクトでも参照する `AGENTS.md` や用途別ガイドには、共通の作業規約だけを記載する。本リポジトリ固有の保守手順は、この README に置く。
+
 - 課題・残件の管理先は [GitHub Issues](https://github.com/natumekazuki/opencode/issues)（外部書き込みは共通入口の承認範囲に従う）。統合先は `master`。
 - `vMAJOR.MINOR.PATCH` タグが指すコミットを配布版とし、維持対象は各タグのリリースノートで明示した契約と配布 Skill 名・配置入口とする。破壊的な契約変更は major、互換な変更は minor／patch を上げ、[一覧](docs/releases/README.md) と版別ノートおよび GitHub Release を揃える。
+- WithMate の変更を共通規約に反映するときは、前回の確認版から対象版まで、途中のプレビューも含めて変更点を照合する。確認した WithMate の版の範囲と反映内容を、本リポジトリの版別リリースノートに記録する。
 - `.gitignore` は許可リスト方式とし、実設定（`opencode.json`／`opencode.jsonc`）・認証・DB・プラグイン・ローカル生成物は追跡しない。新規配布物を足すときは `.gitignore` で対象のみ許可し、`git check-ignore -v --no-index -- <path>` と `git ls-files -z | git check-ignore -z --no-index --stdin` で誤除外がないことを確認する。
 
 ## プロバイダー共通の規約と固有の設定
@@ -30,4 +33,4 @@ Codex・Claude・OpenCode・Gemini で共通に使う作業規約・用途別ガ
 
 ## 検証と pre-commit
 
-[`.githooks/pre-commit`](.githooks/pre-commit) と [CI](.github/workflows/ci.yml) は `python -B -X utf8 scripts/check-repo.py` で差分検査（空白・競合マーカー・管理対象 Python 宣言の docstring）、`natural-japanese` 同梱スクリプトの構文・実行例、`opencode.example.jsonc` の JSON 構文とサブエージェント拒否設定を検証する。手動確認は `python -B -X utf8 scripts/check-repo.py --staged`（または `--from master`、`--assets`）を使う。公開 CI にモデル実行や秘密情報は追加しない。
+[`.githooks/pre-commit`](.githooks/pre-commit) と [CI](.github/workflows/ci.yml) は `python -B -X utf8 scripts/check-repo.py` で差分検査（空白・競合マーカー・`scripts/check-repo.py` で追加・変更した関数・クラスの docstring）を行う。`natural-japanese` 同梱スクリプトの構文・実行例と、`opencode.example.jsonc` の JSON 構文・`policies` のサブエージェント拒否設定も検証する。pre-commit は影響のある配布物を、CI はすべての配布物を検証する。手動確認は `python -B -X utf8 scripts/check-repo.py --staged`（または `--from master`、`--assets`）を使う。公開 CI にモデル実行や秘密情報は追加しない。
