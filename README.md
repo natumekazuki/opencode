@@ -32,7 +32,7 @@ Codex・Claude・OpenCode・Gemini で共通に使う作業規約・用途別ガ
 
 ## WithMateでの配置と設定
 
-配置先は OS ユーザーホーム直下の `~/.config/opencode/`。WithMate の運用手順は `v10.0.0-preview.1` の契約を前提とする。
+配置先は OS ユーザーホーム直下の `~/.config/opencode/`。WithMate の運用手順は `v10.0.0-preview.2` の契約を前提とする。
 
 - `AGENTS.md`、`docs/guides/`、`templates/`、`skills/` を同じ相対配置で揃える。
 - `opencode.json`／`opencode.jsonc` には [opencode.example.jsonc](opencode.example.jsonc) から必要な項目を取り込み、`policies` の `subagent:*` 拒否と `permissions` の `subagent` 拒否で OpenCode 内蔵サブエージェントを無効化する。モデル・Depth の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する。
