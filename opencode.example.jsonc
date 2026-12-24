@@ -1,6 +1,29 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "build",
+  "providers": {
+    "strata": {
+      "name": "Strata",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "{env:STRATA_BASE_URL}",
+        "apiKey": "{env:STRATA_API_KEY}",
+        "timeout": 1800000
+      },
+      "models": {
+        "edama-petit-0.1-31b-a3b": {
+          "name": "EDAMA Petit 0.1 31B A3B",
+          "limit": { "context": 65536, "input": 61432, "output": 4096 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        },
+        "muse-glimmer-1.5-30b": {
+          "name": "Muse Glimmer 1.5 30B (aimlapi)",
+          "limit": { "context": 65536, "input": 61432, "output": 4096 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        }
+      }
+    }
+  },
   "policies": [
     {
       "action": "tool.use",
